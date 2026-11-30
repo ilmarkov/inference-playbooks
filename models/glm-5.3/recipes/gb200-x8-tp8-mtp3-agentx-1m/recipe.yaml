@@ -19,7 +19,7 @@ features:
   tool_calling: true
   speculative_decoding: mtp
   reasoning_parser: glm45
-  prefix_caching: false
+  prefix_caching: true
   kv_cache_dtype: fp8
 serving:
   image: docker.io/vllm/vllm-openai:v0.34.0
@@ -47,6 +47,8 @@ serving:
     value: '1'
   - name: VLLM_USE_RUST_FRONTEND
     value: '1'
+  - name: VLLM_SERVER_DEV_MODE
+    value: '0'
   - name: VLLM_USE_NCCL_SYMM_MEM
     value: '0'
   - name: VLLM_ALLREDUCE_USE_FLASHINFER

@@ -225,7 +225,7 @@ spec:
           - name: TRITON_LIBCUDA_PATH
             value: "/usr/lib64"
           - name: UCX_MEMTYPE_CACHE
-            value: n
+            value: 'n'
           - name: UCX_NET_DEVICES
             value: mlx5_0:1,mlx5_1:1,mlx5_3:1,mlx5_4:1
           - name: VLLM_ALLREDUCE_USE_FLASHINFER
@@ -251,7 +251,7 @@ spec:
           - name: VLLM_RPC_TIMEOUT
             value: '600000'
           - name: VLLM_SERVER_DEV_MODE
-            value: '1'
+            value: '0'
           - name: VLLM_USE_NCCL_SYMM_MEM
             value: '0'
           - name: VLLM_USE_RUST_FRONTEND
@@ -411,6 +411,15 @@ rules:
   - list
   - watch
 - apiGroups:
+  - llm-d.ai
+  resources:
+  - inferenceobjectives
+  - inferencemodelrewrites
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
   - inference.networking.x-k8s.io
   resources:
   - inferencemodelrewrites
@@ -506,7 +515,7 @@ spec:
     matchLabels:
       app.kubernetes.io/name: manifesto
       app.kubernetes.io/instance: glm53-tp8-mtp3
-      llm-d.ai/owner: benchmark
+      llm-d.ai/owner: inference-playbooks
       app.kubernetes.io/component: epp
   template:
     metadata:

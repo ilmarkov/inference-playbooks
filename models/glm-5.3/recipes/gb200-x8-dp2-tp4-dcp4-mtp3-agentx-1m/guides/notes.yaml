@@ -22,10 +22,13 @@ decisions:
 - subjects:
   - benchmark evidence
   - tested runtime image
+  - precise-cache block size
   why: The attached selected AIPerf points were measured using vllm/vllm-openai:nightly-c2cc003c5b644095cabcd5212d2967546ce344f8
     (vLLM 0.34.1rc1.dev100+gc2cc003c5); the recipe now points to the official vLLM
-    v0.34.0 release image. Treat the results as historical topology evidence, not
-    measurements or validation of v0.34.0.
+    v0.34.0 release image. The historical EPP precise-cache block size was 16, while
+    this pinned manifest uses 64 to match vLLM --block-size 64. Treat the results as
+    historical topology evidence, not measurements or validation of v0.34.0 or the
+    corrected EPP block size.
   evidence:
   - results/agentx-20261128-dp2-tp4-dcp4-mtp3-aiperf/run.yaml
 - subjects:
@@ -41,12 +44,14 @@ quickstart:
 - step: Provide platform routing
   detail: Install the required LeaderWorkerSet, Gateway API/Inference Gateway components,
     and EPP/tokenizer Services through the cluster platform; this pinned bundle intentionally
-    contains no Service objects.
+    contains no Service objects. VLLM_SERVER_DEV_MODE is explicitly set to 0; the
+    Gateway continues to route inference, health-check and metrics paths.
 - step: Apply the pinned deployment
-  detail: Apply manifests/vllm-v0.34.0/deployment.yaml in the target namespace and
-    validate readiness/routing before using the recipe. The attached historical benchmark
-    was run on a development image, so the v0.34.0 release image still needs runtime
-    validation.
+  detail: These manifests are fixed to namespace vllm because pod discovery, tokenizer
+    URLs, and EPP RBAC subjects use that name. Ensure vllm exists, then apply
+    manifests/vllm-v0.34.0/deployment.yaml there and validate readiness/routing. The
+    attached historical benchmark was run on a development image, so the v0.34.0 release
+    image still needs runtime validation.
 known_issues:
 - issue: The v0.34.0 release image has not been measured with this exact topology
     in the attached evidence.

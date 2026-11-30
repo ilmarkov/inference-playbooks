@@ -60,7 +60,7 @@ spec:
           llm-d.ai/model: glm-5.3-nvfp4
           llm-d.ai/deployment: pd
         annotations:
-          llm-d.ai/active-ports: 8000800180028003
+          llm-d.ai/active-ports: '8000,8001,8002,8003'
       spec:
         serviceAccountName: glm53-p2d1-pcp4-dcp4-dp2-ep8-dep8-model-server
         terminationGracePeriodSeconds: 0
@@ -222,9 +222,9 @@ spec:
           - name: TRITON_LIBCUDA_PATH
             value: "/usr/lib64"
           - name: UCX_CUDA_IPC_ENABLE_MNNVL
-            value: y
+            value: 'y'
           - name: UCX_MEMTYPE_CACHE
-            value: n
+            value: 'n'
           - name: UCX_NET_DEVICES
             value: mlx5_0:1,mlx5_1:1,mlx5_3:1,mlx5_4:1
           - name: UCX_TLS
@@ -250,7 +250,7 @@ spec:
           - name: VLLM_RPC_TIMEOUT
             value: '600000'
           - name: VLLM_SERVER_DEV_MODE
-            value: '1'
+            value: '0'
           - name: VLLM_USE_DEEP_GEMM
             value: '1'
           - name: VLLM_USE_NCCL_SYMM_MEM
@@ -655,9 +655,9 @@ spec:
           - name: TRITON_LIBCUDA_PATH
             value: "/usr/lib64"
           - name: UCX_CUDA_IPC_ENABLE_MNNVL
-            value: y
+            value: 'y'
           - name: UCX_MEMTYPE_CACHE
-            value: n
+            value: 'n'
           - name: UCX_NET_DEVICES
             value: mlx5_0:1,mlx5_1:1,mlx5_3:1,mlx5_4:1
           - name: UCX_TLS
@@ -685,7 +685,7 @@ spec:
           - name: VLLM_RPC_TIMEOUT
             value: '600000'
           - name: VLLM_SERVER_DEV_MODE
-            value: '1'
+            value: '0'
           - name: VLLM_USE_DEEP_GEMM
             value: '1'
           - name: VLLM_USE_DIRECT_DCP_KV_GATHER
@@ -844,7 +844,7 @@ spec:
     matchLabels:
       app.kubernetes.io/name: manifesto
       app.kubernetes.io/instance: glm53-p2d1-pcp4-dcp4-dp2-ep8-dep8
-      llm-d.ai/owner: benchmark
+      llm-d.ai/owner: inference-playbooks
       app.kubernetes.io/component: tokenizer
   template:
     metadata:
@@ -959,6 +959,15 @@ rules:
   - inference.networking.k8s.io
   resources:
   - inferencepools
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - llm-d.ai
+  resources:
+  - inferenceobjectives
+  - inferencemodelrewrites
   verbs:
   - get
   - list
@@ -1147,7 +1156,7 @@ spec:
     matchLabels:
       app.kubernetes.io/name: manifesto
       app.kubernetes.io/instance: glm53-p2d1-pcp4-dcp4-dp2-ep8-dep8
-      llm-d.ai/owner: benchmark
+      llm-d.ai/owner: inference-playbooks
       app.kubernetes.io/component: epp
   template:
     metadata:

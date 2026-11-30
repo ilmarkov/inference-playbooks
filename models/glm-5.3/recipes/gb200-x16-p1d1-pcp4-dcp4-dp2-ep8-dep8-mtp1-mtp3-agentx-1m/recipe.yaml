@@ -49,6 +49,8 @@ serving:
     value: '1'
   - name: VLLM_USE_RUST_FRONTEND
     value: '0'
+  - name: VLLM_SERVER_DEV_MODE
+    value: '0'
   - name: UCX_TLS
     value: cuda_copy,cuda_ipc,rc
   - name: VLLM_KV_CACHE_LAYOUT
@@ -114,6 +116,9 @@ serving:
       required: true
       why: Two prefill DP ranks per prefill replica.
       value: '2'
+    - flag: "--data-parallel-multi-port-external-lb"
+      required: true
+      why: Uses the node-local supervisor for external routing across prefill DP ranks.
     - flag: "--attention-config"
       required: true
       why: Matches the captured PCP/DCP sparse-MLA setting.
